@@ -103,6 +103,34 @@ Einzelnachweise durch diese Prüfung; die Kundenbestätigung gilt gesammelt.
 - [ ] Tastatur, sichtbaren Fokus, Skip-Link, Landmarken und Kontrast prüfen.
 - [ ] Rückbau auf das bisherige Theme dokumentieren und testen.
 
+
+## DDEV-Abnahme 2026-12-07 (automatisiert, ohne Browser)
+
+Durchgeführt gegen die lokale DDEV-Instanz (https://tagore-local.ddev.site, aktives
+Theme `flz-tagore` 0.2.1, `flz_db_objects` 2.1.0 + alle Fachplugins aktiv via Symlinks).
+Maschinenlesbare Nachweise; interaktive Browser-/Screenreader-Prüfungen bleiben separat manuell.
+
+| Prüffall | Ergebnis |
+| --- | --- |
+| Referenzseiten Start / Seite (`/datenschutz/`) / Beitrag / Kategorie-Archiv / Suche (`?s=schach`) | alle HTTP 200 (Beitrag 301 → Datum-Permanentlink 200) |
+| 404-Seite | HTTP 404, Theme-Template gerendert (`body.error404 wp-theme-flz-tagore`) |
+| Plugin-Seiten `/elternsprechtag/`, `/probeunterricht/`, `/ags/` | HTTP 200; Formulare gerendert mit Labels + `for` + aria-Attributen (EST 6 Labels, PU 10, AGS 54; `flzest_nonce`-Feld vorhanden) |
+| Theme-Assets | `style.css?ver=0.2.1`, `assets/js/navigation.js`, `assets/js/accessibility.js` enqueued |
+| Landmarks/Semantik | `<header>`, 3× `<nav>` mit aria-label, `<main id="main-content">`, `<footer>`; `lang="de"`, Viewport-Meta |
+| Skip-Link | gerendert (`screen-reader-text` → `#main-content`), Ziel existiert |
+| Fokus | `:focus-visible`-Regeln in `style.css` (Outline 3px primary) |
+| Hauptnavigation | 16 Eltern-Items, 8 Submenüs der Ebene 3; Flyouts UNSERE SCHULE, FACHBEREICHE, FÖRDERVEREIN, LERNFÖRDERUNG alle vorhanden; Toggle-Button mit `aria-expanded`/`aria-controls` |
+| Footer-Navigation | Menü Term-ID 7 („Footer Menü") an Location `footer` gerendert mit Links |
+| Deepcore/Max Mega Menu | in dieser Instanz **inaktiv**; 0 Referenzen auf `/deepcore/`, `megamenu`, `whb-` im Frontend-HTML |
+| CF7/Complianz/Popup Maker | aktiv; `wpcf7`-Markup auf Seiten vorhanden |
+| Responsive-CSS | Media-Query `@media (max-width: 60rem)`, `overflow-x`-Guard vorhanden (reales 320/768/1440-Rendering bleibt manuell) |
+| REST `flz/v1` | Index, `elternsprechtag/teachers`, `probeunterricht/schools`, `ags/courses` HTTP 200; `elternsprechtag/availability` ohne Pflichtparameter 400 (Validierung greift) |
+
+Nicht durch diese Prüfung abgedeckt (weiterhin manuell): interaktives Maus-/Tab-Verhalten
+der Flyouts, echtes Screenreader-Verhalten, Kontrastmessung, Admin-Oberflächen,
+Mail-Versand (separat in den Plugin-Protokollen), Deepcore-Deaktivierungs-Vergleich in
+einer zweiten Instanz.
+
 ## Abschlussentscheidung
 
 Der Auftraggeber bestätigte am 12. November 2026 alle manuellen Prüfungen und
