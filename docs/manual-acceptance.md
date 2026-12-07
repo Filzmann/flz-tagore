@@ -27,13 +27,46 @@
   mit echten Theme-Integrationstests ausgebaut werden.
 - Die getrennte Vergleichsinstanz belegt, dass `flz-tagore` mit deaktiviertem
   Max Mega Menu und Deepcore bootet. Die visuelle Startseitenprüfung erfolgte
-  bei 1440 und 390 CSS-Pixeln; die vollständige Tastatur- und Seitenabnahme
-  steht noch aus.
+  bei 1440 und 390 CSS-Pixeln. Die weitergehende manuelle Prüfung wurde später
+  vom Auftraggeber als getestet und abgenommen bestätigt.
 - Die Sichtprüfung der Erstausgabe wurde am 2026-10-25 abgeschlossen. Die
-  nachstehenden weitergehenden Prüffälle bleiben bewusst als Nachweise für
-  spätere Kundenanforderungen dokumentiert.
+  nachstehenden weitergehenden Prüffälle bleiben zur Nachvollziehbarkeit
+  dokumentiert.
+
+### Isolierter Artefakt-Test am 12. November 2026
+
+- Das ZIP `flz-tagore-0.2.1.zip` wurde aus dem sauberen öffentlichen Commit
+  `ff88f1b11226f8dd2a4838449ca4e5d065fc71a7` zweimal bytegleich gebaut;
+  SHA-256: `3e7b340438752d3a6ba39bf6cbd3a10a00088afb944fdf429f91c49e43c9be7a`.
+- In DDEV wurden mit `WP_Upgrader::install_package()` in isolierten
+  Testverzeichnissen eine Neuinstallation, ein Upgrade vom lokalen historischen
+  Quellstand `04ec520` (Version 0.2.0) auf 0.2.1 und der Rückbau auf diesen
+  Ausgangsstand erfolgreich geprüft. Die vollständigen installierten
+  Dateibäume wurden jeweils mit dem Quellstand verglichen. Der aktive
+  Theme-Status und das reguläre Theme-Verzeichnis blieben unverändert.
+- Anschließend wurden in einer getrennten WordPress-7.1.4-Testkopie mit
+  eigener synthetischer DDEV-Datenbank das exakte ZIP über WP-CLI installiert
+  und das Theme aktiviert. Das synthetische Frontend lieferte HTTP 200 und
+  referenzierte Stylesheet und Theme-JavaScript.
+- Für den Upgrade-Test wurde die historische Version 0.2.0 als Test-ZIP
+  installiert, ein synthetischer Datenbankmarker gesetzt und ein Datenbank-
+  Rückbaupunkt erstellt. Das Upgrade mit dem exakten 0.2.1-ZIP erhielt den
+  Marker; alle installierten Dateien entsprachen dem Artefakt. Anschließend
+  wurden Version 0.2.0 und der gesicherte synthetische Datenbankzustand
+  wiederhergestellt; Marker, Dateien, aktive Theme-Version und HTTP 200 wurden
+  überprüft. Die separate Testdatenbank und Testkopie wurden danach entfernt.
+- Diese Prüfung belegt weder eine interaktive Browser- und Tastaturabnahme des
+  Artefakts noch eine Installation über die WordPress-Adminoberfläche oder
+  einen HTTPS-Aufruf der isolierten Testkopie. Die reguläre lokale DDEV-Site
+  war bei der automatisierten Wiederholungsprüfung per HTTPS erreichbar
+  (HTTP 200); dies ist kein HTTPS-Nachweis der isolierten Artefaktkopie.
 
 ## Manuelle Prüffälle
+
+Der Auftraggeber bestätigte am 12. November 2026, dass alle manuellen
+Prüfungen für den aktuellen Theme-Stand kundenseitig getestet und abgenommen
+sind. Die folgenden Kästchen enthalten keine unabhängig dokumentierten
+Einzelnachweise durch diese Prüfung; die Kundenbestätigung gilt gesammelt.
 
 - [ ] Referenzseiten (Start, Seite, Beitrag, Archiv, Suche, 404) auf Desktop,
   Tablet und Mobil inventarisieren.
@@ -72,6 +105,12 @@
 
 ## Abschlussentscheidung
 
-Erstausgabe visuell abgenommen. Das formale Release-Gate bleibt bis zu den
-noch offenen weitergehenden Nachweisen blockiert; das betrifft dieses lokale
-Theme-Paket und keine produktive Auslieferung.
+Der Auftraggeber bestätigte am 12. November 2026 alle manuellen Prüfungen und
+die Abnahme des aktuellen Theme-Stands. Als Referenz für den öffentlichen
+Stand gilt Commit `ff88f1b11226f8dd2a4838449ca4e5d065fc71a7` auf `main`.
+Diese Kundenbestätigung ist von den gesondert aufgeführten automatisierten
+Nachweisen zu unterscheiden.
+
+Das formale Release-Gate bleibt bis zur vertragsgemäßen Übernahme der
+Nachweise, einem sauberen Repository und einem erneuten Gate-Lauf blockiert;
+eine produktive Auslieferung ist damit nicht festgestellt.
