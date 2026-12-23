@@ -2,7 +2,7 @@
 /**
  * Minimal structural contract for the clean-room Classic Theme scaffold.
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 
 declare(strict_types=1);
@@ -107,27 +107,27 @@ foreach (
 		array($functions, 'customize_register'),
 		array($functions, 'WP_Customize_Color_Control'),
 		array($functions, 'sanitize_hex_color'),
-		array($functions, 'flz_tagore_sanitize_measure'),
-		array($functions, 'flz_tagore_sanitize_layout_measure'),
-		array($functions, 'flz_tagore_sanitize_space_unit'),
+		array($functions, 'flztagore_sanitize_measure'),
+		array($functions, 'flztagore_sanitize_layout_measure'),
+		array($functions, 'flztagore_sanitize_space_unit'),
 		array($functions, 'Feedback-Button'),
 		array($functions, 'Bedienhilfe-Button'),
-		array($functions, 'flz_tagore_wide_content_width'),
-		array($functions, 'flz_tagore_header_logo_max'),
-		array($functions, 'flz_tagore_nav_submenu_width'),
-		array($functions, 'flz_tagore_sanitize_checkbox'),
-		array($functions, 'flz_tagore_seed_custom_css_on_activation'),
+		array($functions, 'flztagore_wide_content_width'),
+		array($functions, 'flztagore_header_logo_max'),
+		array($functions, 'flztagore_nav_submenu_width'),
+		array($functions, 'flztagore_sanitize_checkbox'),
+		array($functions, 'flztagore_seed_custom_css_on_activation'),
 		array($functions, 'after_switch_theme'),
 		array($functions, 'wp_update_custom_css_post'),
-		array($functions, 'flz_tagore_enable_accessibility'),
-		array($functions, 'flz_tagore_enable_feedback_button'),
+		array($functions, 'flztagore_enable_accessibility'),
+		array($functions, 'flztagore_enable_feedback_button'),
 		array($functions, "'application' => __('Schulanmeldung', 'flz-tagore')"),
 		array($functions, 'wp_add_inline_style'),
-		array($functions, 'flz_tagore_render_accessibility_controls'),
-		array($functions, 'flz_tagore_render_feedback_button'),
+		array($functions, 'flztagore_render_accessibility_controls'),
+		array($functions, 'flztagore_render_feedback_button'),
 		array($functions, 'open-feedback'),
 		array($functions, 'feedbackBtn'),
-		array($functions, 'flz_tagore_page_css'),
+		array($functions, 'flztagore_page_css'),
 		array($functions, 'add_meta_box'),
 		array($functions, 'wp_verify_nonce'),
 		array($functions, "current_user_can('unfiltered_html')"),

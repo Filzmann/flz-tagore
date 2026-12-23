@@ -1,5 +1,5 @@
 <?php
-/** @package FlzTagore */
+/** @package Flztagore */
 get_header();
 the_archive_title('<header class="flz-archive-header"><h1>', '</h1></header>');
 if (have_posts()) {

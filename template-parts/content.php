@@ -1,5 +1,5 @@
 <?php
-/** @package FlzTagore */
+/** @package Flztagore */
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class('flz-entry'); ?>>
 	<?php if (! is_front_page() && '' !== trim((string) get_the_title())) : ?>

@@ -2,7 +2,7 @@
 /**
  * Page content with explicitly selected presentation variants.
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 
 $show_title = ! isset($args['show_title']) || (bool) $args['show_title'];

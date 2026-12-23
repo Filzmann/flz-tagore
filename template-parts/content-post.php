@@ -2,7 +2,7 @@
 /**
  * Compact post card for archives and the blog overview.
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class(array('flz-entry', 'flz-entry--post')); ?>>

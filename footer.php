@@ -1,5 +1,5 @@
 <?php
-/** @package FlzTagore */
+/** @package Flztagore */
 ?>
 </main>
 <footer class="flz-site-footer">

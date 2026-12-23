@@ -2,7 +2,7 @@
 /**
  * Search form matching the FLZ Tagore header presentation.
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 ?>
 <form role="search" method="get" class="search-form flz-site-search__form" action="<?php echo esc_url(home_url('/')); ?>">

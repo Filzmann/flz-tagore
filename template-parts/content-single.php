@@ -2,7 +2,7 @@
 /**
  * Full single-post view with one semantic, unlinked H1.
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class(array('flz-entry', 'flz-entry--single')); ?>>

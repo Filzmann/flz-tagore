@@ -3,7 +3,7 @@
  * Template Name: Seite in Gesamtansicht
  * Template Post Type: page
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 
 get_header();

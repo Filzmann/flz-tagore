@@ -1,5 +1,5 @@
 <?php
-/** @package FlzTagore */
+/** @package Flztagore */
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Migration: `flztagore_migrate_legacy_prefix()` benennt einmalig/idempotent Theme-Optionen/Theme-Mods `flz_tagore_*` -> `flztagore_*` um (Flag `flztagore_legacy_prefix_migrated`).
+
+- Präfix-Rename (wordpress.org-Regel, Präfix >= 4 Zeichen): `flz_tagore_*` -> `flztagore_*`, `FlzTagore*` -> `Flztagore*`, `FLZ_TAGORE_*` -> `FLZTAGORE_*`.
 - Quality-Rollout für den unabhängigen öffentlichen Anfangsstand.
 
 ## 0.2.1 - 2026-10-20

@@ -1,5 +1,5 @@
 <?php
-/** @package FlzTagore */
+/** @package Flztagore */
 get_header();
 ?>
 <header class="flz-archive-header"><h1><?php printf(esc_html__('Suchergebnisse für: %s', 'flz-tagore'), esc_html(get_search_query())); ?></h1></header>

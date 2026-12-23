@@ -3,7 +3,7 @@
  * Template Name: Seite ohne Überschrift
  * Template Post Type: page
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 
 get_header();

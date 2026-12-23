@@ -2,7 +2,7 @@
 /**
  * Theme setup and asset registration for FLZ Tagore.
  *
- * @package FlzTagore
+ * @package Flztagore
  */
 
 declare(strict_types=1);
@@ -11,7 +11,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-function flz_tagore_setup(): void {
+function flztagore_setup(): void {
 	add_theme_support('title-tag');
 	add_theme_support('post-thumbnails');
 	add_theme_support('custom-logo', array('height' => 160, 'width' => 480, 'flex-height' => true, 'flex-width' => true));
@@ -23,7 +23,7 @@ function flz_tagore_setup(): void {
 		'footer'  => __('Footer-Navigation', 'flz-tagore'),
 	));
 }
-add_action('after_setup_theme', 'flz_tagore_setup');
+add_action('after_setup_theme', 'flztagore_setup');
 
 /**
  * Restrict numeric presentation settings to their documented range.
@@ -31,7 +31,7 @@ add_action('after_setup_theme', 'flz_tagore_setup');
  * @param mixed                $value Submitted value.
  * @param WP_Customize_Setting $setting Setting context.
  */
-function flz_tagore_sanitize_measure($value, $setting): int {
+function flztagore_sanitize_measure($value, $setting): int {
 	$number = absint($value);
 	return min(100, max(40, $number));
 }
@@ -42,16 +42,16 @@ function flz_tagore_sanitize_measure($value, $setting): int {
  * @param mixed                $value Submitted value.
  * @param WP_Customize_Setting $setting Setting context.
  */
-function flz_tagore_sanitize_layout_measure($value, $setting): float {
+function flztagore_sanitize_layout_measure($value, $setting): float {
 	$definitions = array(
-		'flz_tagore_wide_content_width'  => array(60.0, 140.0, 100.0),
-		'flz_tagore_layout_gutter_min'   => array(0.5, 3.0, 1.0),
-		'flz_tagore_layout_gutter_max'   => array(1.0, 6.0, 2.5),
-		'flz_tagore_header_logo_max'     => array(3.0, 18.0, 10.0),
-		'flz_tagore_header_control_height' => array(2.0, 5.0, 3.25),
-		'flz_tagore_nav_submenu_width'   => array(12.0, 32.0, 18.5),
-		'flz_tagore_feedback_offset'     => array(0.5, 4.0, 1.5),
-		'flz_tagore_feedback_size'       => array(2.5, 6.0, 3.5),
+		'flztagore_wide_content_width'  => array(60.0, 140.0, 100.0),
+		'flztagore_layout_gutter_min'   => array(0.5, 3.0, 1.0),
+		'flztagore_layout_gutter_max'   => array(1.0, 6.0, 2.5),
+		'flztagore_header_logo_max'     => array(3.0, 18.0, 10.0),
+		'flztagore_header_control_height' => array(2.0, 5.0, 3.25),
+		'flztagore_nav_submenu_width'   => array(12.0, 32.0, 18.5),
+		'flztagore_feedback_offset'     => array(0.5, 4.0, 1.5),
+		'flztagore_feedback_size'       => array(2.5, 6.0, 3.5),
 	);
 	$definition = $definitions[$setting->id] ?? array(0.25, 100.0, 1.0);
 	$number = is_numeric($value) ? (float) $value : $definition[2];
@@ -64,14 +64,14 @@ function flz_tagore_sanitize_layout_measure($value, $setting): float {
  *
  * @param mixed $value Submitted value.
  */
-function flz_tagore_sanitize_space_unit($value): float {
+function flztagore_sanitize_space_unit($value): float {
 	$number = is_numeric($value) ? (float) $value : 1.0;
 
 	return min(3.0, max(0.25, $number));
 }
 
 /** @param mixed $value Submitted checkbox value. */
-function flz_tagore_sanitize_checkbox($value): bool {
+function flztagore_sanitize_checkbox($value): bool {
 	return (bool) $value;
 }
 
@@ -80,8 +80,8 @@ function flz_tagore_sanitize_checkbox($value): bool {
  *
  * @param WP_Customize_Manager $customize_manager Customizer manager.
  */
-function flz_tagore_customize_register($customize_manager): void {
-	$customize_manager->add_section('flz_tagore_design', array(
+function flztagore_customize_register($customize_manager): void {
+	$customize_manager->add_section('flztagore_design', array(
 		'title'       => __('Design-Grundlagen', 'flz-tagore'),
 		'description' => __('Zentrale Farben, Inhaltsbreite und Grundabstand.', 'flz-tagore'),
 		'priority'    => 30,
@@ -110,64 +110,64 @@ function flz_tagore_customize_register($customize_manager): void {
 		'navigation_mobile_hover' => array(__('Mobiles Menü bei Hover', 'flz-tagore'), '#5d5d5d'),
 	);
 	foreach ($colors as $name => $definition) {
-		$id = 'flz_tagore_color_' . $name;
+		$id = 'flztagore_color_' . $name;
 		$customize_manager->add_setting($id, array('default' => $definition[1], 'sanitize_callback' => 'sanitize_hex_color'));
-		$customize_manager->add_control(new WP_Customize_Color_Control($customize_manager, $id, array('label' => $definition[0], 'section' => 'flz_tagore_design')));
+		$customize_manager->add_control(new WP_Customize_Color_Control($customize_manager, $id, array('label' => $definition[0], 'section' => 'flztagore_design')));
 	}
 
 	$measures = array(
-		'flz_tagore_content_width' => array(__('Inhaltsbreite (rem)', 'flz-tagore'), 86, 40, 100),
+		'flztagore_content_width' => array(__('Inhaltsbreite (rem)', 'flz-tagore'), 86, 40, 100),
 	);
 	foreach ($measures as $id => $definition) {
-		$customize_manager->add_setting($id, array('default' => $definition[1], 'sanitize_callback' => 'flz_tagore_sanitize_measure'));
-		$customize_manager->add_control($id, array('label' => $definition[0], 'section' => 'flz_tagore_design', 'type' => 'number', 'input_attrs' => array('min' => $definition[2], 'max' => $definition[3], 'step' => 1)));
+		$customize_manager->add_setting($id, array('default' => $definition[1], 'sanitize_callback' => 'flztagore_sanitize_measure'));
+		$customize_manager->add_control($id, array('label' => $definition[0], 'section' => 'flztagore_design', 'type' => 'number', 'input_attrs' => array('min' => $definition[2], 'max' => $definition[3], 'step' => 1)));
 	}
 
 	$layout_measures = array(
-		'flz_tagore_wide_content_width'    => array(__('Gesamtansicht-Breite (rem)', 'flz-tagore'), 100, 60, 140, 1),
-		'flz_tagore_layout_gutter_min'     => array(__('Minimaler Seitenabstand (rem)', 'flz-tagore'), 1, .5, 3, .125),
-		'flz_tagore_layout_gutter_max'     => array(__('Maximaler Seitenabstand (rem)', 'flz-tagore'), 2.5, 1, 6, .125),
-		'flz_tagore_header_logo_max'       => array(__('Logo-Maximalgröße (rem)', 'flz-tagore'), 10, 3, 18, .25),
-		'flz_tagore_header_control_height' => array(__('Höhe von Suche und Anmeldung (rem)', 'flz-tagore'), 3.25, 2, 5, .125),
-		'flz_tagore_nav_submenu_width'     => array(__('Breite der Untermenüs (rem)', 'flz-tagore'), 18.5, 12, 32, .25),
-		'flz_tagore_feedback_offset'       => array(__('Abstand der Floating-Buttons (rem)', 'flz-tagore'), 1.5, .5, 4, .125),
-		'flz_tagore_feedback_size'         => array(__('Mindestgröße des Feedback-Buttons (rem)', 'flz-tagore'), 3.5, 2.5, 6, .125),
+		'flztagore_wide_content_width'    => array(__('Gesamtansicht-Breite (rem)', 'flz-tagore'), 100, 60, 140, 1),
+		'flztagore_layout_gutter_min'     => array(__('Minimaler Seitenabstand (rem)', 'flz-tagore'), 1, .5, 3, .125),
+		'flztagore_layout_gutter_max'     => array(__('Maximaler Seitenabstand (rem)', 'flz-tagore'), 2.5, 1, 6, .125),
+		'flztagore_header_logo_max'       => array(__('Logo-Maximalgröße (rem)', 'flz-tagore'), 10, 3, 18, .25),
+		'flztagore_header_control_height' => array(__('Höhe von Suche und Anmeldung (rem)', 'flz-tagore'), 3.25, 2, 5, .125),
+		'flztagore_nav_submenu_width'     => array(__('Breite der Untermenüs (rem)', 'flz-tagore'), 18.5, 12, 32, .25),
+		'flztagore_feedback_offset'       => array(__('Abstand der Floating-Buttons (rem)', 'flz-tagore'), 1.5, .5, 4, .125),
+		'flztagore_feedback_size'         => array(__('Mindestgröße des Feedback-Buttons (rem)', 'flz-tagore'), 3.5, 2.5, 6, .125),
 	);
 	foreach ($layout_measures as $id => $definition) {
-		$customize_manager->add_setting($id, array('default' => $definition[1], 'sanitize_callback' => 'flz_tagore_sanitize_layout_measure'));
-		$customize_manager->add_control($id, array('label' => $definition[0], 'section' => 'flz_tagore_design', 'type' => 'number', 'input_attrs' => array('min' => $definition[2], 'max' => $definition[3], 'step' => $definition[4])));
+		$customize_manager->add_setting($id, array('default' => $definition[1], 'sanitize_callback' => 'flztagore_sanitize_layout_measure'));
+		$customize_manager->add_control($id, array('label' => $definition[0], 'section' => 'flztagore_design', 'type' => 'number', 'input_attrs' => array('min' => $definition[2], 'max' => $definition[3], 'step' => $definition[4])));
 	}
 
-	$customize_manager->add_setting('flz_tagore_space_unit', array('default' => 1, 'sanitize_callback' => 'flz_tagore_sanitize_space_unit'));
-	$customize_manager->add_control('flz_tagore_space_unit', array(
+	$customize_manager->add_setting('flztagore_space_unit', array('default' => 1, 'sanitize_callback' => 'flztagore_sanitize_space_unit'));
+	$customize_manager->add_control('flztagore_space_unit', array(
 		'label'       => __('Grundabstand (rem)', 'flz-tagore'),
 		'description' => __('Ein relativer Abstand passt sich der eingestellten Grundschriftgröße an.', 'flz-tagore'),
-		'section'     => 'flz_tagore_design',
+		'section'     => 'flztagore_design',
 		'type'        => 'number',
 		'input_attrs' => array('min' => 0.25, 'max' => 3, 'step' => 0.125),
 	));
 
-	$customize_manager->add_section('flz_tagore_utilities', array(
+	$customize_manager->add_section('flztagore_utilities', array(
 		'title'       => __('Bedienhilfen und Feedback', 'flz-tagore'),
 		'description' => __('Globale Bedienelemente, die unabhängig voneinander ein- oder ausgeblendet werden können.', 'flz-tagore'),
 		'priority'    => 31,
 	));
 	foreach (array(
-		'flz_tagore_enable_accessibility'  => __('Bedienhilfe anzeigen', 'flz-tagore'),
-		'flz_tagore_enable_feedback_button' => __('Feedback-Button anzeigen', 'flz-tagore'),
+		'flztagore_enable_accessibility'  => __('Bedienhilfe anzeigen', 'flz-tagore'),
+		'flztagore_enable_feedback_button' => __('Feedback-Button anzeigen', 'flz-tagore'),
 	) as $id => $label) {
-		$customize_manager->add_setting($id, array('default' => true, 'sanitize_callback' => 'flz_tagore_sanitize_checkbox'));
-		$customize_manager->add_control($id, array('label' => $label, 'section' => 'flz_tagore_utilities', 'type' => 'checkbox'));
+		$customize_manager->add_setting($id, array('default' => true, 'sanitize_callback' => 'flztagore_sanitize_checkbox'));
+		$customize_manager->add_control($id, array('label' => $label, 'section' => 'flztagore_utilities', 'type' => 'checkbox'));
 	}
 
 }
-add_action('customize_register', 'flz_tagore_customize_register');
+add_action('customize_register', 'flztagore_customize_register');
 
 /**
  * Add the documented, editable CSS starter only once per active stylesheet.
  * Existing Customizer CSS is retained verbatim.
  */
-function flz_tagore_seed_custom_css_on_activation(): void {
+function flztagore_seed_custom_css_on_activation(): void {
 	$stylesheet = get_stylesheet();
 	$source = get_theme_file_path('assets/css/custom-css-defaults.css');
 	if (! is_readable($source)) {
@@ -187,12 +187,12 @@ function flz_tagore_seed_custom_css_on_activation(): void {
 
 	wp_update_custom_css_post('' === $existing ? $starter : $existing . "\n\n" . $starter, $stylesheet);
 }
-add_action('after_switch_theme', 'flz_tagore_seed_custom_css_on_activation');
+add_action('after_switch_theme', 'flztagore_seed_custom_css_on_activation');
 
-function flz_tagore_enqueue_assets(): void {
+function flztagore_enqueue_assets(): void {
 	$theme = wp_get_theme();
 	wp_enqueue_style('flz-tagore', get_stylesheet_uri(), array(), $theme->get('Version'));
-	if (get_theme_mod('flz_tagore_enable_accessibility', true)) {
+	if (get_theme_mod('flztagore_enable_accessibility', true)) {
 		wp_enqueue_script(
 			'flz-tagore-accessibility',
 			get_theme_file_uri('assets/js/accessibility.js'),
@@ -233,76 +233,76 @@ function flz_tagore_enqueue_assets(): void {
 	);
 	$variables = array();
 	foreach ($colors as $name => $default) {
-		$value = sanitize_hex_color((string) get_theme_mod('flz_tagore_color_' . str_replace('-', '_', $name), $default));
+		$value = sanitize_hex_color((string) get_theme_mod('flztagore_color_' . str_replace('-', '_', $name), $default));
 		$variables[] = '--flz-color-' . $name . ':' . ($value ?: $default);
 	}
-	$variables[] = '--flz-content-width:' . flz_tagore_sanitize_measure(get_theme_mod('flz_tagore_content_width', 86), (object) array('id' => 'flz_tagore_content_width')) . 'rem';
-	$variables[] = '--flz-space-unit:' . flz_tagore_sanitize_space_unit(get_theme_mod('flz_tagore_space_unit', 1)) . 'rem';
+	$variables[] = '--flz-content-width:' . flztagore_sanitize_measure(get_theme_mod('flztagore_content_width', 86), (object) array('id' => 'flztagore_content_width')) . 'rem';
+	$variables[] = '--flz-space-unit:' . flztagore_sanitize_space_unit(get_theme_mod('flztagore_space_unit', 1)) . 'rem';
 	foreach (array('wide_content_width', 'layout_gutter_min', 'layout_gutter_max', 'header_logo_max', 'header_control_height', 'nav_submenu_width', 'feedback_offset', 'feedback_size') as $name) {
-		$id = 'flz_tagore_' . $name;
-		$variables[] = '--flz-' . str_replace('_', '-', $name) . ':' . flz_tagore_sanitize_layout_measure(get_theme_mod($id, null), (object) array('id' => $id)) . 'rem';
+		$id = 'flztagore_' . $name;
+		$variables[] = '--flz-' . str_replace('_', '-', $name) . ':' . flztagore_sanitize_layout_measure(get_theme_mod($id, null), (object) array('id' => $id)) . 'rem';
 	}
 	wp_add_inline_style('flz-tagore', ':root{' . implode(';', $variables) . ';}');
 
 	if (is_singular('page')) {
-		$page_css = flz_tagore_sanitize_page_css((string) get_post_meta(get_queried_object_id(), '_flz_tagore_page_css', true));
+		$page_css = flztagore_sanitize_page_css((string) get_post_meta(get_queried_object_id(), '_flztagore_page_css', true));
 		if ('' !== $page_css) {
 			wp_add_inline_style('flz-tagore', $page_css);
 		}
 	}
 }
-add_action('wp_enqueue_scripts', 'flz_tagore_enqueue_assets');
+add_action('wp_enqueue_scripts', 'flztagore_enqueue_assets');
 
 /** Limit page-specific CSS to stylesheet text, never markup. */
-function flz_tagore_sanitize_page_css(string $css): string {
+function flztagore_sanitize_page_css(string $css): string {
 	return trim(wp_strip_all_tags(wp_kses_no_null($css)));
 }
 
 /** Register a page-scoped CSS field for trusted editors. */
-function flz_tagore_add_page_css_meta_box(): void {
-	add_meta_box('flz-tagore-page-css', __('Seitenbezogenes CSS', 'flz-tagore'), 'flz_tagore_render_page_css_meta_box', 'page', 'normal', 'default');
+function flztagore_add_page_css_meta_box(): void {
+	add_meta_box('flz-tagore-page-css', __('Seitenbezogenes CSS', 'flz-tagore'), 'flztagore_render_page_css_meta_box', 'page', 'normal', 'default');
 }
-add_action('add_meta_boxes_page', 'flz_tagore_add_page_css_meta_box');
+add_action('add_meta_boxes_page', 'flztagore_add_page_css_meta_box');
 
 /** @param WP_Post $post Current page. */
-function flz_tagore_render_page_css_meta_box($post): void {
+function flztagore_render_page_css_meta_box($post): void {
 	if (! current_user_can('unfiltered_html')) {
 		echo '<p>' . esc_html__('Dieses Feld ist nur für Benutzer*innen mit der Berechtigung „unfiltered_html“ verfügbar.', 'flz-tagore') . '</p>';
 		return;
 	}
 
-	wp_nonce_field('flz_tagore_save_page_css', 'flz_tagore_page_css_nonce');
-	$value = (string) get_post_meta($post->ID, '_flz_tagore_page_css', true);
+	wp_nonce_field('flztagore_save_page_css', 'flztagore_page_css_nonce');
+	$value = (string) get_post_meta($post->ID, '_flztagore_page_css', true);
 	?>
 	<p><?php esc_html_e('Diese Regeln werden nur auf dieser Seite nach dem Theme-Stylesheet geladen. Verwende möglichst die dokumentierten --flz-Variablen oder die body.page-id-Klasse.', 'flz-tagore'); ?></p>
-	<textarea class="widefat code" name="flz_tagore_page_css" id="flz_tagore_page_css" rows="12"><?php echo esc_textarea($value); ?></textarea>
+	<textarea class="widefat code" name="flztagore_page_css" id="flztagore_page_css" rows="12"><?php echo esc_textarea($value); ?></textarea>
 	<?php
 }
 
 /** @param int $post_id Saved post ID. */
-function flz_tagore_save_page_css_meta($post_id): void {
-	if (! isset($_POST['flz_tagore_page_css_nonce']) || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['flz_tagore_page_css_nonce'])), 'flz_tagore_save_page_css')) {
+function flztagore_save_page_css_meta($post_id): void {
+	if (! isset($_POST['flztagore_page_css_nonce']) || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['flztagore_page_css_nonce'])), 'flztagore_save_page_css')) {
 		return;
 	}
 	if (wp_is_post_revision($post_id) || ! current_user_can('edit_post', $post_id) || ! current_user_can('unfiltered_html')) {
 		return;
 	}
 
-	$css = isset($_POST['flz_tagore_page_css']) ? flz_tagore_sanitize_page_css(wp_unslash($_POST['flz_tagore_page_css'])) : '';
+	$css = isset($_POST['flztagore_page_css']) ? flztagore_sanitize_page_css(wp_unslash($_POST['flztagore_page_css'])) : '';
 	if ('' === $css) {
-		delete_post_meta($post_id, '_flz_tagore_page_css');
+		delete_post_meta($post_id, '_flztagore_page_css');
 		return;
 	}
 
-	update_post_meta($post_id, '_flz_tagore_page_css', $css);
+	update_post_meta($post_id, '_flztagore_page_css', $css);
 }
-add_action('save_post_page', 'flz_tagore_save_page_css_meta');
+add_action('save_post_page', 'flztagore_save_page_css_meta');
 
 /**
  * Render local, optional reading and contrast controls at the WordPress body boundary.
  */
-function flz_tagore_render_accessibility_controls(): void {
-	if (! get_theme_mod('flz_tagore_enable_accessibility', true)) {
+function flztagore_render_accessibility_controls(): void {
+	if (! get_theme_mod('flztagore_enable_accessibility', true)) {
 		return;
 	}
 
@@ -332,13 +332,13 @@ function flz_tagore_render_accessibility_controls(): void {
 	</section>
 	<?php
 }
-add_action('wp_body_open', 'flz_tagore_render_accessibility_controls');
+add_action('wp_body_open', 'flztagore_render_accessibility_controls');
 
 /**
  * Render the site-wide feedback link as theme presentation, independent of a code-snippet plugin.
  */
-function flz_tagore_render_feedback_button(): void {
-	if (! get_theme_mod('flz_tagore_enable_feedback_button', true) || is_page('kontakt')) {
+function flztagore_render_feedback_button(): void {
+	if (! get_theme_mod('flztagore_enable_feedback_button', true) || is_page('kontakt')) {
 		return;
 	}
 	?>
@@ -348,4 +348,59 @@ function flz_tagore_render_feedback_button(): void {
 	</a>
 	<?php
 }
-add_action('wp_body_open', 'flz_tagore_render_feedback_button', 20);
+add_action('wp_body_open', 'flztagore_render_feedback_button', 20);
+
+/**
+ * Benennt einmalig und idempotent die Theme-Optionen (flz_tagore_* bzw.
+ * theme_mods mit altem Präfix) auf flztagore_* um. Über ein Flag genau ein
+ * Lauf; durch Existenzprüfungen ist ein Abbruch schadfrei wiederholbar.
+ */
+function flztagore_migrate_legacy_prefix(): void {
+	if ((bool) get_option('flztagore_legacy_prefix_migrated', false)) {
+		return;
+	}
+	global $wpdb;
+	if (empty($GLOBALS['wpdb'])) {
+		return; // Test-/CLI-Kontext ohne Datenbank.
+	}
+	// Optionen: flz_tagore_% -> flztagore_%
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Migration: LIKE auf option_name.
+	$old_options = $wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like('flz_tagore_') . '%'));
+	if (is_array($old_options)) {
+		foreach ($old_options as $old_name) {
+			$new_name = 'flztagore_' . substr($old_name, strlen('flz_tagore_'));
+			if (null !== get_option($new_name, null)) {
+				delete_option($old_name);
+				continue;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Migration: Autoload-Wert auslesen.
+			$autoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM " . $wpdb->options . " WHERE option_name = %s", $old_name));
+			update_option($new_name, get_option($old_name), (string) $autoload);
+			delete_option($old_name);
+		}
+	}
+	// Theme-Mods: theme_mods_<stylesheet> mit umbenannten Mod-Keys.
+	$mods_option = 'theme_mods_' . get_stylesheet();
+	$mods = get_option($mods_option);
+	if (is_array($mods)) {
+		$changed = false;
+		$renamed = array();
+		foreach ($mods as $key => $value) {
+			$new_key = str_starts_with($key, 'flz_tagore_') ? 'flztagore_' . substr($key, strlen('flz_tagore_')) : $key;
+			if ($new_key !== $key) {
+				$changed = true;
+			}
+			$renamed[$new_key] = $value;
+		}
+		if ($changed) {
+			update_option($mods_option, $renamed);
+		}
+	}
+	update_option('flztagore_legacy_prefix_migrated', true, false);
+}
+if (function_exists('add_action')) {
+	add_action('after_switch_theme', 'flztagore_migrate_legacy_prefix');
+}
+if (function_exists('get_option')) {
+	flztagore_migrate_legacy_prefix();
+}
