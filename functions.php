@@ -356,47 +356,15 @@ add_action('wp_body_open', 'flztagore_render_feedback_button', 20);
  * Lauf; durch Existenzprüfungen ist ein Abbruch schadfrei wiederholbar.
  */
 function flztagore_migrate_legacy_prefix(): void {
-	if ((bool) get_option('flztagore_legacy_prefix_migrated', false)) {
+	// Optionen und Theme-Mods: flz_tagore_* -> flztagore_* (zentral in
+	// flz_db_objects). Das Theme hat keine vendored Kopie der Bibliothek, daher
+	// die defensive Prüfung: Ohne aktives Shared-Plugin läuft die Migration
+	// beim nächsten Laden mit verfügbarer Klasse nach (Flag bleibt aus).
+	if (!class_exists('FlzlibPrefixMigration') || !function_exists('get_option')) {
 		return;
 	}
-	global $wpdb;
-	if (empty($GLOBALS['wpdb'])) {
-		return; // Test-/CLI-Kontext ohne Datenbank.
-	}
-	// Optionen: flz_tagore_% -> flztagore_%
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Migration: LIKE auf option_name.
-	$old_options = $wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like('flz_tagore_') . '%'));
-	if (is_array($old_options)) {
-		foreach ($old_options as $old_name) {
-			$new_name = 'flztagore_' . substr($old_name, strlen('flz_tagore_'));
-			if (null !== get_option($new_name, null)) {
-				delete_option($old_name);
-				continue;
-			}
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Migration: Autoload-Wert auslesen.
-			$autoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM " . $wpdb->options . " WHERE option_name = %s", $old_name));
-			update_option($new_name, get_option($old_name), (string) $autoload);
-			delete_option($old_name);
-		}
-	}
-	// Theme-Mods: theme_mods_<stylesheet> mit umbenannten Mod-Keys.
-	$mods_option = 'theme_mods_' . get_stylesheet();
-	$mods = get_option($mods_option);
-	if (is_array($mods)) {
-		$changed = false;
-		$renamed = array();
-		foreach ($mods as $key => $value) {
-			$new_key = str_starts_with($key, 'flz_tagore_') ? 'flztagore_' . substr($key, strlen('flz_tagore_')) : $key;
-			if ($new_key !== $key) {
-				$changed = true;
-			}
-			$renamed[$new_key] = $value;
-		}
-		if ($changed) {
-			update_option($mods_option, $renamed);
-		}
-	}
-	update_option('flztagore_legacy_prefix_migrated', true, false);
+	(new FlzlibPrefixMigration('flz_tagore_', 'flztagore_', 'flztagore_legacy_prefix_migrated'))
+		->run(array(FlzlibPrefixMigration::SECTION_OPTIONS, FlzlibPrefixMigration::SECTION_THEME_MODS));
 }
 if (function_exists('add_action')) {
 	add_action('after_switch_theme', 'flztagore_migrate_legacy_prefix');
